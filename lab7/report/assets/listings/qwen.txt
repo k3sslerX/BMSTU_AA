@@ -1,0 +1,57 @@
+def extract_text_from_pdf(pdf_path):
+    """Extract text from all pages of a PDF file."""
+    reader = PdfReader(pdf_path)
+    text_pages = []
+    for page in reader.pages:
+        text = page.extract_text()
+        if text is None:
+            text = ""
+        text_pages.append(text)
+    return text_pages
+
+def find_illustrations_and_refs(text_pages):
+    """
+    Scan all pages for captions and references.
+    Returns:
+        captions: set of found illustration numbers (as strings)
+        ref_map: dict mapping illustration number -> list of page numbers (1-indexed) where referenced
+    """
+    # Patterns for CAPTIONS (at start of line or after whitespace)
+    caption_patterns = [
+        # removed due to russian letters
+    ]
+
+    # Patterns for REFERENCES (in text)
+    ref_patterns = [
+
+    ]
+
+    captions = set()
+    ref_map = {}
+
+    # Normalize number: remove trailing dot if any (e.g., "1." -> "1" is not needed; we keep as-is)
+    # But ensure we compare same representation
+    def normalize_num(num_str):
+        # Keep as string; remove any trailing non-digit (unlikely, but safe)
+        return num_str.rstrip('.')
+
+    # Step 1: Find all captions
+    for page_num, text in enumerate(text_pages, start=1):
+        for pattern in caption_patterns:
+            matches = re.findall(pattern, text, flags=re.IGNORECASE | re.UNICODE)
+            for match in matches:
+                num = normalize_num(match[-1])
+                captions.add(num)
+
+    # Step 2: Find all references
+    for page_num, text in enumerate(text_pages, start=1):
+        for pattern in ref_patterns:
+            matches = re.findall(pattern, text, flags=re.IGNORECASE | re.UNICODE)
+            for match in matches:
+                num = normalize_num(match[-1])
+                if num not in ref_map:
+                    ref_map[num] = []
+                if page_num not in ref_map[num]:
+                    ref_map[num].append(page_num)
+
+    return captions, ref_map

@@ -1,0 +1,232 @@
+\chapter{Исследовательская часть}
+
+В данном разделе будут приведены примеры работы программы и результаты сравнительного анализа реализованных алгоритмов.
+
+\section{Технические характеристики}
+
+Технические характеристики устройства, на котором выполнялось тестирование:
+
+\begin{itemize}
+	\item ноутбук MacBook Air M3 2024~\cite{macbook}
+	\item операционная система -- MacOS Sequoia 15.5~\cite{macos};
+	\item оперативная память -- 8 Гбайт;
+	\item процессор -- Apple M3.
+\end{itemize}
+
+Тестирование проводилось на ноутбуке, отключенном от сети электропитания. Во время проведения тестирования ноутбук был нагружен только встроенными приложениями окружения, окружением, средой разработки, самой системой тестирования и браузером Safari.
+
+\section{Модель вычислений}
+
+Для вычисления трудоёмкости алгоритма, необходимо ввести модель вычислений~\cite{intensity}:
+
+\begin{enumerate}[label=\arabic*)]
+	\item операции +, -, =, +=, -=, ==, !=, <, >, <=, >=, [], ++, --, <<, >> имеют трудоёмкость 1;
+	\item операции *, \%, / имеют трудоёмкость 2;
+	\item трудоёмкость оператора выбора if условие then A else B рассчитывается, как (\ref{for:if});
+	\begin{equation}
+		\label{for:if}
+		f_{if} = f_{\text{условия}} +
+		\begin{cases}
+			f_A, & \text{если условие выполняется,}\\
+			f_B, & \text{иначе.}
+		\end{cases}
+	\end{equation}
+	\item трудоёмкость цикла рассчитывается, как (\ref{for:for});
+	\begin{equation}
+		\label{for:for}
+		f_{for} = f_{\text{инициализации}} + f_{\text{сравнения}} + N(f_{\text{тела}} + f_{\text{инкремента}} + f_{\text{сравнения}})
+	\end{equation}
+	\item трудоёмкость вызова функции и возврат значений ею равен 0.
+\end{enumerate}
+
+
+\section{Трудоёмкость алгоритмов}
+
+Для расчёта трудоёмкости алгоритмов умножения матриц введены следующие обозначения: $M$ -- количество строк первой матрицы, $N$ -- количество столбцов первой матрицы и количество строк второй матрицы, $K$ -- количество столбцов второй матрицы.
+
+\subsection{Стандартный алгоритм умножения матриц}
+
+Для стандартного алгоритма умножения матриц трудоёмкость будет складываться из:
+
+\begin{enumerate}[label=\arabic*)]
+	\item внешнего цикла по $i \in [1..M]$, трудоёмкость которого: $f = 2 + M \cdot (2 + f_{body i})$;
+	\item цикла по $j \in [1..N]$, трудоёмкость которого: $f = 2 + N \cdot (2 + f_{body j})$;
+	\item цикла по $k \in [1..K]$, трудоёмкость которого: $f = 2 + Q \cdot (2 + f_{body k})$. \newline
+\end{enumerate}
+
+Трудоёмкость тела цикла по $k$ равна 11 (1 операция присваивания, 7 операций индексации, 1 операция сложения, 1 операция умножения)
+
+\begin{equation}
+	\label{for:standard}
+	f_{standard} = 2 + M \cdot (4 + N \cdot (2 + Q \cdot (2 + 12))) = 14MNQ + 4MN + 4M + 2
+\end{equation}
+
+
+\subsection{Алгоритм Винограда}
+
+Для алгоритма Винограда умножения матриц трудоёмкость будет складываться из:
+
+\begin{itemize}
+	\item создание и инициализация массивов $rowFactors$ и $colFactors$, трудоемкость: 
+	
+	\begin{equation}
+		\label{for:factors}
+		f_{init} = M + N;
+	\end{equation}
+	
+	\item заполнение массива $rowFactors$, трудоемкость: 
+	
+	\begin{equation}
+		\label{for:fill_rf}
+		f_{rawFactors} = 2 + M \cdot (4 + \frac{K}{2} \cdot 12)
+	\end{equation}
+	
+	
+	\item заполнение массива $colFactors$, трудоемкость:
+	
+	\begin{equation}
+		\label{for:fill_cf}
+		f_{colFactors} = 2 + N \cdot (4 + \frac{K}{2} \cdot 12);
+   	\end{equation}
+	
+	\item основной цикл, трудоемкость: 
+	
+	\begin{equation}
+		\label{for:main}
+		f_{cycle} = 2 + M \cdot (4 + K \cdot (7 + N \cdot 22));
+	\end{equation}
+	
+	\item цикл для последних нечётных строки и столбца, если общий размер нечётный, трудоемкость:
+	$$
+	f_{odd} = \begin{cases}
+		2, & \text{в лучшем случае, если размер чётный,}\\
+		4 + 12 \cdot M \cdot K + 4 \cdot M, & \text{в худшем случае, если размер нечётный.}
+	\end{cases}
+	$$
+\end{itemize}
+
+Итого:
+\begin{equation}
+	f_{winograd} = f_{init} + f_{rowFactors} + f_{colFactors} + f_{cycle} + f_{odd}.
+\end{equation}
+
+В лучшем случае:
+\begin{equation}
+	f_{winograd} = 8 + 9 \cdot M + 5 \cdot N + 19 \cdot M \cdot K + 6 \cdot N \cdot K + 22 \cdot M \cdot N \cdot K.
+\end{equation}
+
+В худшем случае:
+\begin{equation}
+	f_{winograd} = 12 + 13 \cdot M + 5 \cdot N + 31 \cdot M \cdot K + 6 \cdot N \cdot K + 22 \cdot M \cdot N \cdot K.
+\end{equation}
+
+\subsection{Оптимизированный алгоритм Винограда}
+
+Оптимизация заключается в:
+\begin{enumerate}[label=\arabic*)]
+	\item замене умножения на 2 увеличением шага цикла;
+	\item транспонировании второй матрицы;
+	\newline
+\end{enumerate}
+
+Тогда трудоёмкость оптимизированного алгоритма Винограда состоит из:
+
+\begin{enumerate}[label=\arabic*)]
+	\item транспонирование второй матрицы, трудоёмкость которого:
+	
+	\begin{equation}
+		f_{transopnce} = 2 + 4 \cdot M + 7 \cdot M \cdot N
+	\end{equation}
+	
+	\item создания и инициализации массивов $rowFactor$ и $colFactor$ (\ref{for:factors});
+	
+	\item заполнения массива $rowFactor$, трудоёмкость которого: 
+	
+	\begin{equation}
+		\label{for:fill_rf_opt}
+		f_{rawFactors} = 2 + M \cdot (5 + 11 \cdot K)
+	\end{equation}
+	
+	\item заполнения массива $colFactor$, трудоёмкость которого:
+	
+	\begin{equation}
+		\label{for:fill_cf_opt}
+		f_{colFactors} = 2 + N \cdot (5 + 11 \cdot K)
+	\end{equation}
+	
+	\item цикла заполнения для чётных размеров, трудоёмкость которого:
+	\begin{equation}
+		\label{for:main}
+		f_{cycle} = 2 + M \cdot (3 + K \cdot (3 + N \cdot 18));
+	\end{equation}
+	
+	\item цикл для последних нечётных строки и столбца, если общий размер нечётный, трудоемкость:
+	$$
+	f_{odd} = \begin{cases}
+		2, & \text{в лучшем случае, если размер чётный,}\\
+		4 + 12 \cdot M \cdot K + 4 \cdot M, & \text{в худшем случае, если размер нечётный.}
+	\end{cases}
+	$$
+	
+\end{enumerate}
+
+Итого:
+\begin{equation}
+	f_{winogradOpt} = f_{transponce} + f_{init} + f_{rowFactors} + f_{colFactors} + f_{cycle} + f_{odd}.
+\end{equation}
+
+В лучшем случае:
+\begin{equation}
+	f_{winograd} = 6 + 8 \cdot M + 5 \cdot N + 11 \cdot M \cdot K + 11 \cdot N \cdot K + 18 \cdot M \cdot N \cdot K.
+\end{equation}
+
+В худшем случае:
+\begin{equation}
+	f_{winograd} = 8 + 12 \cdot M + 5 \cdot N + 23 \cdot M \cdot K + 11 \cdot N \cdot K + 18 \cdot M \cdot N \cdot K.
+\end{equation}
+
+\section{Сравнение времени выполнения реализаций алгоритмов}
+
+Для тестирования использовался системный вызов замера процессорного времени getrusage ядра UNIX-подобный операционных систем. Вызов возвращает пользовательское и системное процессорное время типа $Utime$.
+
+Функция используется дважды: перед вызовом функции алгоритма и после неё. Затем из конечного вычитается начальное.
+
+Замеры проводились на различных матрицах размером от 2 до 200 по 100 раз.
+
+\clearpage
+На рисунках~\ref{img:mes1} и~\ref{img:mes2} приведены графические результаты замеров.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=150mm]{images/mes1}
+	\caption{График зависимости процессорного времени от размера квадратных матриц}
+	\label{img:mes1}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=150mm]{images/mes2}
+	\caption{График зависимости процессорного времени от размера квадратных матриц в масштабе}
+	\label{img:mes2}
+\end{figure}
+
+\section*{Вывод}
+
+В результате тестирования было получено, что реализация стандартного алгоритма работает быстрее реализации алгоритма Винограда и его оптимизированной версии при размерах матрицы, больших 5. 
+
+Также были посчитаны трудоёмкости каждого из алгоритмов.
+
+Трудоёмкость стандартного алгоритма: 
+\begin{equation}
+	f_{standard} = 2 + M \cdot (4 + N \cdot (4 + 9K)) = 2 + 4M + 4MN + 9MNK \approx 9MNK
+\end{equation}
+
+Трудоёмкость алгоритма Винограда:
+\begin{equation}
+	f_{vinograd} =  f_{a\_tmp} + f_{a\_tmp} + f_{cycle} \approx 14 \cdot MNK
+\end{equation}
+
+Трудоёмкость оптимизированного алгоритма Винограда:
+\begin{equation}
+	f_{vinograd-opt} = f_{a\_tmp} + f_{a\_tmp} + f_{impr_cycle} \approx 8.5MNK
+\end{equation}

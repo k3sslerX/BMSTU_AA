@@ -1,0 +1,58 @@
+\chapter{Конструкторская часть}
+
+В данном разделе будут представлены схемы алгоритмов решения задачи коммивояжёра: муравьиный и поиск полным перебором.
+
+\section{Разработка алгоритма поиска полным перебором}
+На рисунке~\ref{fig:complete-search} представлена схема рекурсивного алгоритма полного перебора. Алгоритм возвращает все найденные пути и их длины. Остаётся выбрать минимальный из них.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.8\textheight]{complete_search.pdf}
+	\caption{Алгоритм полного перебора}
+	\label{fig:complete-search}
+\end{figure}
+
+\section{Разработка муравьиного алгоритма}
+На рисунках~\ref{fig:ant-alg1} и~\ref{fig:ant-alg2} представлена схема муравьиного алгоритма. На рисунке~\ref{fig:town-prob} представлена схема нахождения вероятностей переходов в новые вершины, а на рисунке~\ref{fig:upd-phero} -- схема алгоритма обновления феромона на рёбрах.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.8\textheight]{ant-alg1.jpg}
+	\caption{Муравьиный алгоритм (Начало)}
+	\label{fig:ant-alg1}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.8\textheight]{ant-alg2.jpg}
+	\caption{Муравьиный алгоритм (Завершение)}
+	\label{fig:ant-alg2}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.8\textheight]{town-prob.jpg}
+	\caption{Алгоритм нахождения вероятности переходов в новые вершины}
+	\label{fig:town-prob}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.8\textheight]{upd-phero.jpg}
+	\caption{Алгоритм обновления феромонов}
+	\label{fig:upd-phero}
+\end{figure}
+
+\section{Классы эквивалентности для тестирования}
+Для тестирования выделены следующие классы эквивалентности:
+\begin{enumerate}
+	\item пустая матрица;
+	\item граф без незамкнутых циклов;
+	\item случайная матрица.
+\end{enumerate}
+
+
+\section{Вывод}
+В этом разделе были представлены схемы алгоритмов решения задачи коммивояжёра: муравьиный и поиск полным перебором, а также классы эквивалентности для модульного тестирования.
+
+\clearpage

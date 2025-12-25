@@ -1,0 +1,37 @@
+\chapter{Конструкторская часть}
+
+В этом разделе будут представлены схемы алгоритмов и необходимые средства синхронизации.
+
+\section{Схема последовательного алгоритма}
+На рисунке~\ref{img:iter} приведена схема последовательного алгоритма.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=140mm]{images/seqBFS.pdf}
+	\caption{Схема последовательного алгоритма}
+	\label{img:iter}
+\end{figure}
+
+\section{Схема алгоритма работы главного потока}
+На рисунке~\ref{img:main_thread} приведена схема алгоритма главного потока.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=120mm]{images/parallelBFSmain.pdf}
+	\caption{Схема алгоритма главного потока}
+	\label{img:main_thread}
+\end{figure}
+
+\section{Схема алгоритма работы рабочих потоков}
+На рисунке~\ref{img:work_thread} приведена схема алгоритма рабочих потоков.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=120mm]{images/parallelBFSworker.pdf}
+	\caption{Схема алгоритма рабочих потоков}
+	\label{img:work_thread}
+\end{figure}
+
+\section{Средства синхронизации}
+Так как реализация алгоритма не изменяет исходные данные, единственным необходимым средством синхронизации является атомарная переменная.
+
+\section*{Вывод}
+
+В этом разделе были представлены схемы алгоритмов и необходимые средства синхронизации.

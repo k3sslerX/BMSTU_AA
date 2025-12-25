@@ -1,0 +1,162 @@
+\chapter{Исследовательская часть}
+
+В данном разделе будут приведены технические характеристики устройства, на котором проводились замеры, результаты замеров, а также даны рекомендации по выбору количества потоков.
+
+\section{Технические характеристики}
+
+Технические характеристики устройства, на котором выполнялось тестирование:
+
+\begin{itemize}
+	\item ноутбук MacBook Air M3 2024~\cite{macbook}
+	\item операционная система -- MacOS Tahoe 26.1~\cite{macos};
+	\item оперативная память -- 8 Гбайт;
+	\item процессор -- Apple M3.
+\end{itemize}
+
+Тестирование проводилось на ноутбуке, отключённом от сети электропитания. Во время проведения тестирования ноутбук был нагружен только встроенными приложениями окружения, окружением, средой разработки, самой системой тестирования и браузером Safari.
+
+\section{Зависимость времени выполнения от количества рабочих потоков}
+В таблицах~\ref{tbl:file1}~--~\ref{tbl:file5} представлены результаты замеров.
+
+\begin{table}[H]
+	\begin{center}
+		\begin{threeparttable}
+			\captionsetup{justification=raggedright,singlelinecheck=off}
+			\caption{\label{tbl:file1} Результаты замеров для файла lab\_04\_01.txt}
+			\begin{tabular}{|c@{\hspace{7mm}}|c@{\hspace{7mm}}|}
+				\hline
+				Кол-во потоков & Время в мкс \\ 
+				\hline
+				1 & 37503 \\ \hline
+				2 & 24648 \\ \hline
+				4 & 10779 \\ \hline
+				8 & 9435 \\ \hline
+				16 & 9527 \\ \hline
+				32 & 9590 \\ \hline
+				64 & 9757 \\ \hline
+			\end{tabular}
+		\end{threeparttable}
+	\end{center}
+\end{table}
+
+\begin{table}[H]
+	\begin{center}
+		\begin{threeparttable}
+			\captionsetup{justification=raggedright,singlelinecheck=off}
+			\caption{\label{tbl:file2} Результаты замеров для файла lab\_04\_02.txt}
+			\begin{tabular}{|c@{\hspace{7mm}}|c@{\hspace{7mm}}|}
+				\hline
+				Кол-во потоков & Время в мкс \\ 
+				\hline
+				1 & 7380 \\ \hline
+				2 & 4932 \\ \hline
+				4 & 2475 \\ \hline
+				8 & 1908 \\ \hline
+				16 & 2397 \\ \hline
+				32 & 2197 \\ \hline
+				64 & 2517 \\ \hline
+			\end{tabular}
+		\end{threeparttable}
+	\end{center}
+\end{table}
+
+\begin{table}[H]
+	\begin{center}
+		\begin{threeparttable}
+			\captionsetup{justification=raggedright,singlelinecheck=off}
+			\caption{\label{tbl:file3} Результаты замеров для файла lab\_04\_03.txt}
+			\begin{tabular}{|c@{\hspace{7mm}}|c@{\hspace{7mm}}|}
+				\hline
+				Кол-во потоков & Время в мкс \\ 
+				\hline
+				1 & 7424 \\ \hline
+				2 & 4910 \\ \hline
+				4 & 2490 \\ \hline
+				8 & 2032 \\ \hline
+				16 & 2074 \\ \hline
+				32 & 2188 \\ \hline
+				64 & 2521 \\ \hline
+			\end{tabular}
+		\end{threeparttable}
+	\end{center}
+\end{table}
+
+\begin{table}[H]
+	\begin{center}
+		\begin{threeparttable}
+			\captionsetup{justification=raggedright,singlelinecheck=off}
+			\caption{\label{tbl:file4} Результаты замеров для файла lab\_04\_04.txt}
+			\begin{tabular}{|c@{\hspace{7mm}}|c@{\hspace{7mm}}|}
+				\hline
+				Кол-во потоков & Время в мкс \\ 
+				\hline
+				1 & 7505 \\ \hline
+				2 & 5047 \\ \hline
+				4 & 2394 \\ \hline
+				8 & 2041 \\ \hline
+				16 & 2272 \\ \hline
+				32 & 2264 \\ \hline
+				64 & 2469 \\ \hline
+			\end{tabular}
+		\end{threeparttable}
+	\end{center}
+\end{table}
+
+\begin{table}[H]
+	\begin{center}
+		\begin{threeparttable}
+			\captionsetup{justification=raggedright,singlelinecheck=off}
+			\caption{\label{tbl:file5} Результаты замеров для файла lab\_04\_05.txt}
+			\begin{tabular}{|c@{\hspace{7mm}}|c@{\hspace{7mm}}|}
+				\hline
+				Кол-во потоков & Время в мкс \\ 
+				\hline
+				1 & 7293 \\ \hline
+				2 & 4867 \\ \hline
+				4 & 2458 \\ \hline
+				8 & 1925 \\ \hline
+				16 & 1994 \\ \hline
+				32 & 2114 \\ \hline
+				64 & 2436 \\ \hline
+			\end{tabular}
+		\end{threeparttable}
+	\end{center}
+\end{table}
+
+На рисунках~\ref{img:measurements1}~--~\ref{img:measurements5} приведены графические визуализации замеров.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=140mm]{images/measurements1.png}
+	\caption{Результаты замеров для файла lab\_04\_01.txt}
+	\label{img:measurements1}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=140mm]{images/measurements2.png}
+	\caption{Результаты замеров для файла lab\_04\_02.txt}
+	\label{img:measurements2}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=140mm]{images/measurements3.png}
+	\caption{Результаты замеров для файла lab\_04\_03.txt}
+	\label{img:measurements3}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=140mm]{images/measurements4.png}
+	\caption{Результаты замеров для файла lab\_04\_04.txt}
+	\label{img:measurements4}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=140mm]{images/measurements5.png}
+	\caption{Результаты замеров для файла lab\_04\_05.txt}
+	\label{img:measurements5}
+\end{figure}
+
+\section{Рекомендации по выбору числа потоков}
+Исходя из результатов замеров, оптимальным числом потоков является 8 -- это число логических ядер технического оборудования, на котором проводились замеры.
+
+\section*{Вывод}
+В данном разделе были приведены технические характеристики устройства, на котором проводились замеры, результаты замеров, а также даны рекомендации по выбору количества потоков.

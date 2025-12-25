@@ -1,0 +1,89 @@
+def extract_text_from_pdf(pdf_path: str) -> Dict[int, str]:
+    """
+    Extract text from each page of a PDF document.
+    Returns a dictionary with page numbers as keys and text as values.
+    """
+    text_by_page = {}
+    
+    try:
+        with open(pdf_path, 'rb') as file:
+            pdf_reader = PyPDF2.PdfReader(file)
+            
+            for page_num in range(len(pdf_reader.pages)):
+                page = pdf_reader.pages[page_num]
+                text = page.extract_text()
+                text_by_page[page_num + 1] = text  # Page numbers start from 1
+                
+    except FileNotFoundError:
+        print(f"Error: File '{pdf_path}' not found.")
+        sys.exit(1)
+    except Exception as e:
+        print(f"Error reading PDF: {e}")
+        sys.exit(1)
+    
+    return text_by_page
+
+def find_illustrative_elements(text_by_page: Dict[int, str]) -> List[str]:
+    """
+    Find all illustrative elements (figures, tables, listings) in the text.
+    Returns a list of unique element identifiers (numbers).
+    """
+    caption_pattern = re.compile(
+        # Pattern removed due to Rus letters
+    )
+    
+    found_elements = set()
+    
+    for page_text in text_by_page.values():
+        matches = caption_pattern.findall(page_text)
+        for match in matches:
+            found_elements.add(match)
+    
+    return sorted(list(found_elements), key=lambda x: tuple(map(int, x.split('.'))))
+
+def find_references(text_by_page: Dict[int, str], elements: List[str]) -> Dict[str, Set[int]]:
+    """
+    Find references to illustrative elements in the text.
+    Returns a dictionary mapping element numbers to sets of page numbers where referenced.
+    """
+
+    # Using word boundaries to avoid partial matches
+    reference_patterns = [
+    ]
+    
+    references = {element: set() for element in elements}
+    
+    for page_num, page_text in text_by_page.items():
+        for pattern in reference_patterns:
+            matches = pattern.findall(page_text)
+            for match in matches:
+                if match in references:
+                    references[match].add(page_num)
+    
+    return references
+
+def generate_json_result(elements: List[str], references: Dict[str, Set[int]]) -> Dict:
+    """
+    Generate the JSON result in the specified format.
+    """
+    not_mentioned = [elem for elem in elements if not references[elem]]
+    all_mentioned = len(not_mentioned) == 0
+    
+    mentions = []
+    for element in elements:
+        if references[element]:
+            mentions.append({
+                "illustration": element,
+                "mentioned_at": sorted(list(references[element]))
+            })
+        else:
+            mentions.append({
+                "illustration": element,
+                "mentioned_at": []
+            })
+    
+    return {
+        "all_mentioned": all_mentioned,
+        "not_mentioned": not_mentioned,
+        "mentions": mentions
+    }

@@ -1,0 +1,21 @@
+Develop a Python program that will extract text from a document using PyPDF2 and check for a reference to EVERY illustrative element in the text. An illustrative element's caption begins with the string "Рисунок" or "Рис.", "Таблица" or "Табл.", "Listing," followed by the illustrative element's number. Number can be continuous (1, 2, 3...) or section-based (1.1, 1.2...). References in the text begin with the string "рисунке" or "рис.", "таблице" or "табл.", or "листинге" followed by the illustrative element's number.
+
+Develop regular expressions to search for illustrative element captions and references to them in the text.
+
+Return the result as JSON in the following format:
+{
+   "all_mentioned": true|false
+   "not_mentioned": [
+      N1, ..., NX // Numbers of illustrative elements, which is not mentioned in text
+   ]
+   "mentions": [
+      {
+         "illustration": N // Number of illustrative element
+         "mentioned_at": [
+            X1, ..., XN // Number of pages, where element is mentioned
+         ]
+      }
+   ]
+}
+
+The program receives only the title of the PDF document as input.

@@ -1,0 +1,71 @@
+def _num_sort_key(n: str) -> Tuple[int, ...]:
+    # "2.10" should sort after "2.2"
+    return tuple(int(part) for part in n.split("."))
+
+
+def resolve_pdf_path(title_or_path: str) -> str:
+    """
+    Only a "title" is passed in; interpret it as:
+      1) an existing path, OR
+      2) title + ".pdf", OR
+      3) a best match in the current directory (contains title, case-insensitive)
+    """
+    if os.path.isfile(title_or_path):
+        return title_or_path
+
+    if not title_or_path.lower().endswith(".pdf"):
+        candidate = title_or_path + ".pdf"
+        if os.path.isfile(candidate):
+            return candidate
+
+    wanted = os.path.splitext(os.path.basename(title_or_path))[0].lower()
+    pdfs = [f for f in os.listdir(".") if f.lower().endswith(".pdf")]
+
+    # Prefer exact basename match, then "contains"
+    for f in pdfs:
+        if os.path.splitext(f)[0].lower() == wanted:
+            return f
+    for f in pdfs:
+        if wanted and wanted in os.path.splitext(f)[0].lower():
+            return f
+
+    raise FileNotFoundError(f"Could not find a PDF for input title/path: {title_or_path!r}")
+
+
+@dataclass(frozen=True)
+class CheckResult:
+    all_mentioned: bool
+    not_mentioned: List[str]
+    mentions: List[dict]
+
+
+def check_illustration_mentions(pdf_path: str) -> CheckResult:
+    reader = PdfReader(pdf_path)
+
+    captions: Set[str] = set()
+    refs_by_num: Dict[str, Set[int]] = {}
+
+    for page_idx, page in enumerate(reader.pages, start=1):
+        text = page.extract_text() or ""
+
+        for m in CAPTION_RE.finditer(text):
+            captions.add(m.group("num"))
+
+        for m in REF_RE.finditer(scrubbed):
+            num = m.group("num")
+            refs_by_num.setdefault(num, set()).add(page_idx)
+
+    captions_sorted = sorted(captions, key=_num_sort_key)
+
+    not_mentioned = [n for n in captions_sorted if n not in refs_by_num]
+    mentions = [
+        {"illustration": n, "mentioned_at": sorted(refs_by_num[n])}
+        for n in captions_sorted
+        if n in refs_by_num
+    ]
+
+    return CheckResult(
+        all_mentioned=(len(not_mentioned) == 0),
+        not_mentioned=not_mentioned,
+        mentions=mentions,
+    )
